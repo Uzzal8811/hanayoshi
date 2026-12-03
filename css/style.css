@@ -2838,6 +2838,15 @@ body.is-drawer-open {
   padding-bottom: 14px;
 }
 
+.message-media .editorial-photo-frame {
+  aspect-ratio: 6 / 5;
+}
+
+.message-media .editorial-photo-frame img {
+  object-position: center 8%;
+  transform-origin: center 20%;
+}
+
 .message-body {
   order: 1;
 }
