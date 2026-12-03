@@ -2857,7 +2857,7 @@ body.is-drawer-open {
 
 .section.section-qa {
   background-color: var(--white);
-  padding-bottom: 168px;
+  padding-bottom: 196px;
   overflow: hidden;
 }
 
@@ -2888,14 +2888,14 @@ body.is-drawer-open {
 
 .qa-floral-left {
   left: calc(50% - 604px);
-  bottom: 14px;
+  bottom: 40px;
   width: 470px;
   z-index: 2;
 }
 
 .qa-floral-bottom {
   left: calc(50% - 355px);
-  bottom: -10px;
+  bottom: 18px;
   width: 600px;
   z-index: 1;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%);
@@ -2904,25 +2904,25 @@ body.is-drawer-open {
 
 @media (max-width: 1180px) {
   .section.section-qa {
-    padding-bottom: 156px;
+    padding-bottom: 180px;
   }
 
   .qa-floral-left {
     left: max(-42px, calc(50% - 554px));
-    bottom: 12px;
+    bottom: 34px;
     width: 340px;
   }
 
   .qa-floral-bottom {
     left: calc(50% - 295px);
-    bottom: -8px;
+    bottom: 16px;
     width: 500px;
   }
 }
 
 @media (max-width: 960px) {
   .section.section-qa {
-    padding-bottom: 146px;
+    padding-bottom: 156px;
   }
 
   .qa-floral-left {
@@ -2931,7 +2931,7 @@ body.is-drawer-open {
 
   .qa-floral-bottom {
     left: 50%;
-    bottom: 14px;
+    bottom: 20px;
     width: min(74vw, 430px);
     transform: translateX(-50%);
     -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000 16%, #000 100%);
@@ -2941,7 +2941,7 @@ body.is-drawer-open {
 
 @media (max-width: 768px) {
   .section.section-qa {
-    padding-bottom: 118px;
+    padding-bottom: 126px;
   }
 
   .qa-floral-left {
@@ -2950,7 +2950,7 @@ body.is-drawer-open {
 
   .qa-floral-bottom {
     left: 50%;
-    bottom: 12px;
+    bottom: 18px;
     width: min(82vw, 310px);
     transform: translateX(-50%);
     opacity: 0.96;
