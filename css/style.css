@@ -2295,6 +2295,7 @@ body.is-drawer-open {
 .catalogue-row {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  min-height: 500px;
   background-color: var(--white);
   border: 1px solid var(--valencia-border);
   box-shadow: var(--shadow-soft);
@@ -2315,7 +2316,8 @@ body.is-drawer-open {
 
 .catalogue-media {
   position: relative;
-  min-height: 310px;
+  height: 100%;
+  min-height: 500px;
   overflow: hidden;
   background-color: var(--ivory);
 }
@@ -2330,7 +2332,7 @@ body.is-drawer-open {
 }
 
 .catalogue-body {
-  padding: clamp(28px, 3.6vw, 44px);
+  padding: clamp(24px, 3vw, 34px) clamp(28px, 3.6vw, 44px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -4365,8 +4367,14 @@ body.is-drawer-open {
     inset: 8px 8px -8px -8px;
   }
 
+  .catalogue-row,
+  .catalogue-row-reverse {
+    min-height: 0;
+  }
+
   .catalogue-media {
-    min-height: 220px;
+    min-height: 0;
+    height: auto;
     aspect-ratio: 4 / 3;
   }
 
