@@ -4664,6 +4664,10 @@ body.is-drawer-open {
     right: calc(50% - 56px);
   }
 
+  .gallery-piece figcaption {
+    padding: 10px 8px;
+  }
+
   .cta-editorial-frame,
   .cta-dark-frame {
     padding: 28px 18px;
