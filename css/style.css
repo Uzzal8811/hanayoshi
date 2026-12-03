@@ -2855,8 +2855,109 @@ body.is-drawer-open {
    FAQ / Q&A Section — Minimal Luxury Bronze-Ruled Accordion
    ========================================================================== */
 
-.section-qa {
+.section.section-qa {
   background-color: var(--white);
+  padding-bottom: 204px;
+  overflow: hidden;
+}
+
+.section-qa .container {
+  position: relative;
+  z-index: 2;
+}
+
+.qa-floral-border {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.qa-floral-left,
+.qa-floral-bottom {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 18px rgba(58, 42, 31, 0.13));
+}
+
+.qa-floral-left {
+  left: clamp(4px, 1.6vw, 28px);
+  bottom: 10px;
+  width: clamp(420px, 36.5vw, 535px);
+  z-index: 2;
+}
+
+.qa-floral-bottom {
+  left: clamp(230px, 21vw, 330px);
+  bottom: -16px;
+  width: clamp(540px, 50vw, 740px);
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 100%);
+}
+
+@media (max-width: 1280px) {
+  .section.section-qa {
+    padding-bottom: 184px;
+  }
+
+  .qa-floral-left {
+    left: clamp(-26px, -1vw, 4px);
+    bottom: 8px;
+    width: clamp(280px, 30vw, 395px);
+  }
+
+  .qa-floral-bottom {
+    left: clamp(145px, 16vw, 240px);
+    bottom: -14px;
+    width: clamp(460px, 54vw, 650px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .section.section-qa {
+    padding-bottom: 164px;
+  }
+
+  .qa-floral-left {
+    left: -34px;
+    bottom: 6px;
+    width: 225px;
+  }
+
+  .qa-floral-bottom {
+    left: 88px;
+    bottom: -12px;
+    width: min(80vw, 560px);
+  }
+}
+
+@media (max-width: 768px) {
+  .section.section-qa {
+    padding-bottom: 148px;
+  }
+
+  .qa-floral-left {
+    left: -14px;
+    bottom: 2px;
+    width: 118px;
+    opacity: 0.96;
+  }
+
+  .qa-floral-bottom {
+    left: 18px;
+    bottom: -4px;
+    width: min(93vw, 375px);
+    opacity: 0.96;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 100%);
+  }
 }
 
 .qa-list {
