@@ -353,9 +353,21 @@
       })(idx, piece);
     }
 
-    function renderSlide(index) {
-      current = (index + items.length) % items.length;
-      var item = items[current];
+    var captionEl = modal.querySelector(".lightbox-caption");
+    var switchTimer = 0;
+
+    function preloadAdjacent(index) {
+      var prevIdx = (index - 1 + items.length) % items.length;
+      var nextIdx = (index + 1) % items.length;
+      [prevIdx, nextIdx].forEach(function (i) {
+        if (items[i] && items[i].src) {
+          var pre = new Image();
+          pre.src = items[i].src;
+        }
+      });
+    }
+
+    function applySlideContent(item) {
       imgEl.src = item.src;
       imgEl.alt = item.alt;
       if (titleEl) titleEl.textContent = item.caption;
@@ -364,11 +376,50 @@
         var tot = (items.length < 10 ? "0" : "") + items.length;
         counterEl.textContent = num + " / " + tot;
       }
+      preloadAdjacent(current);
+    }
+
+    function renderSlide(index, animate) {
+      var nextIndex = (index + items.length) % items.length;
+      var item = items[nextIndex];
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      current = nextIndex;
+
+      if (!animate || reduceMotion) {
+        if (switchTimer) {
+          window.clearTimeout(switchTimer);
+          switchTimer = 0;
+        }
+        imgEl.classList.remove("is-switching");
+        if (captionEl) captionEl.classList.remove("is-switching");
+        applySlideContent(item);
+        return;
+      }
+
+      if (switchTimer) window.clearTimeout(switchTimer);
+      imgEl.classList.add("is-switching");
+      if (captionEl) captionEl.classList.add("is-switching");
+
+      switchTimer = window.setTimeout(function () {
+        applySlideContent(item);
+        var reveal = function () {
+          window.requestAnimationFrame(function () {
+            imgEl.classList.remove("is-switching");
+            if (captionEl) captionEl.classList.remove("is-switching");
+          });
+        };
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          reveal();
+        } else {
+          imgEl.onload = reveal;
+          imgEl.onerror = reveal;
+        }
+      }, 150);
     }
 
     function openLightbox(index, trigger) {
       lastTrigger = trigger || null;
-      renderSlide(index);
+      renderSlide(index, false);
       isOpen = true;
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
@@ -394,14 +445,14 @@
     for (var c = 0; c < closers.length; c++) {
       closers[c].addEventListener("click", closeLightbox);
     }
-    if (prevBtn) prevBtn.addEventListener("click", function () { renderSlide(current - 1); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { renderSlide(current + 1); });
+    if (prevBtn) prevBtn.addEventListener("click", function () { renderSlide(current - 1, true); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { renderSlide(current + 1, true); });
 
     document.addEventListener("keydown", function (e) {
       if (!isOpen) return;
       if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") renderSlide(current - 1);
-      else if (e.key === "ArrowRight") renderSlide(current + 1);
+      else if (e.key === "ArrowLeft") renderSlide(current - 1, true);
+      else if (e.key === "ArrowRight") renderSlide(current + 1, true);
     });
 
     var startX = 0;
@@ -412,7 +463,7 @@
       if (!isOpen || !e.changedTouches || !e.changedTouches.length) return;
       var dx = e.changedTouches[0].clientX - startX;
       if (Math.abs(dx) > 40) {
-        renderSlide(dx < 0 ? current + 1 : current - 1);
+        renderSlide(dx < 0 ? current + 1 : current - 1, true);
       }
     }, { passive: true });
   }
@@ -585,10 +636,28 @@
 
     var heroLayers = hero ? hero.querySelectorAll("[data-hero-parallax]") : [];
     var bgLayers = document.querySelectorAll("[data-bg-parallax]");
-    if (!heroLayers.length && !bgLayers.length) return;
+    var galleryLayers = document.querySelectorAll("[data-gallery-parallax]");
+    if (!heroLayers.length && !bgLayers.length && !galleryLayers.length) return;
 
     var heroHeight = hero ? (hero.offsetHeight || 800) : 800;
+    var finePointer = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)").matches : true;
     var ticking = false;
+
+    function syncGalleryParallaxState() {
+      var enable = finePointer && window.innerWidth > 768;
+      for (var k = 0; k < galleryLayers.length; k++) {
+        var media = galleryLayers[k];
+        var pic = media.querySelector("img");
+        if (enable) {
+          media.classList.add("is-parallax");
+        } else {
+          media.classList.remove("is-parallax");
+          if (pic) pic.style.setProperty("--gal-py", "0px");
+        }
+      }
+    }
+
+    syncGalleryParallaxState();
 
     function updateParallax() {
       var y = window.scrollY || window.pageYOffset || 0;
@@ -622,8 +691,24 @@
         }
       }
 
+      if (galleryLayers.length && finePointer && window.innerWidth > 768) {
+        for (var g = 0; g < galleryLayers.length; g++) {
+          var gMedia = galleryLayers[g];
+          var gRect = gMedia.getBoundingClientRect();
+          if (gRect.bottom < -100 || gRect.top > vh + 100) continue;
+          var gPic = gMedia.querySelector("img");
+          if (!gPic) continue;
+          var gSpeed = parseFloat(gMedia.getAttribute("data-gallery-parallax") || "0");
+          var centerDelta = (gRect.top + gRect.height * 0.5) - vh * 0.5;
+          var gOffset = Math.max(-8, Math.min(8, Math.round(centerDelta * gSpeed * 10) / 10));
+          gPic.style.setProperty("--gal-py", gOffset + "px");
+        }
+      }
+
       ticking = false;
     }
+
+    updateParallax();
 
     window.addEventListener(
       "scroll",
@@ -640,6 +725,9 @@
       "resize",
       function () {
         heroHeight = hero ? (hero.offsetHeight || 800) : 800;
+        finePointer = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)").matches : true;
+        syncGalleryParallaxState();
+        updateParallax();
       },
       { passive: true }
     );
