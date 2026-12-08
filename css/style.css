@@ -1134,17 +1134,41 @@ body.is-drawer-open {
   display: block;
 }
 
-.fv-arch-frame {
+.fv-arch-shell {
   position: relative;
   z-index: 2;
   width: 100%;
   max-width: 520px;
   height: min(74svh, 660px);
-  border-radius: 999px 999px 0 0;
+  filter: drop-shadow(0 20px 44px rgba(56, 36, 22, 0.15));
+}
+
+.fv-arch-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.fv-arch-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border: 6px solid rgba(255, 255, 255, 0.94);
-  box-shadow: 0 22px 54px rgba(56, 36, 22, 0.14);
   background-color: #E7D8C8;
+  -webkit-clip-path: url(#fv-arch-wave-clip);
+  clip-path: url(#fv-arch-wave-clip);
+}
+
+.fv-arch-border {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .fv-arch-slides {
@@ -4423,12 +4447,15 @@ body.is-drawer-open {
     width: 118px;
   }
 
-  .fv-arch-frame {
+  .fv-arch-shell {
     max-width: 310px;
     height: auto;
-    aspect-ratio: 4 / 4.45;
+    aspect-ratio: 4 / 4.55;
     max-height: 44svh;
-    border-width: 5px;
+  }
+
+  .fv-arch-border path {
+    stroke-width: 5;
   }
 
   .fv-arch-slides {
@@ -5197,7 +5224,7 @@ body.is-drawer-open {
     padding: 14px 18px 8px;
   }
 
-  .fv-arch-frame {
+  .fv-arch-shell {
     max-width: 248px;
     max-height: 38svh;
   }
